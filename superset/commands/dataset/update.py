@@ -106,6 +106,13 @@ class UpdateDatasetCommand(UpdateMixin, BaseCommand):
         except SupersetSecurityException as ex:
             raise DatasetForbiddenError() from ex
 
+        # Check authorization specifically for ownership transfer
+        if owner_ids is not None:
+            try:
+                security_manager.raise_for_ownership_transfer(self._model)
+            except SupersetSecurityException as ex:
+                raise DatasetForbiddenError() from ex
+
         # Validate/Populate owner
         try:
             owners = self.compute_owners(

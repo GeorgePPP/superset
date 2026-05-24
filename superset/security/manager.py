@@ -3569,6 +3569,33 @@ class SupersetSecurityManager(  # pylint: disable=too-many-public-methods
                 )
             )
 
+    def raise_for_ownership_transfer(self, resource: Model) -> None:
+        """
+        Raise an exception if the user is not authorized to modify the
+        owners list of a resource.
+
+        Only current owners and Admin users may transfer ownership.
+
+        :param resource: The resource whose ownership is being modified
+        :raises SupersetSecurityException: If the current user is not an
+            owner or Admin
+        """
+        if self.is_admin():
+            return
+
+        owners = resource.owners if hasattr(resource, "owners") else []
+        if g.user.is_anonymous or g.user not in owners:
+            raise SupersetSecurityException(
+                SupersetError(
+                    error_type=SupersetErrorType.MISSING_OWNERSHIP_ERROR,
+                    message=_(
+                        "You don't have the rights to alter %(resource)s",
+                        resource=resource,
+                    ),
+                    level=ErrorLevel.ERROR,
+                )
+            )
+
     def is_owner(self, resource: Model) -> bool:
         """
         Returns True if the current user is an owner of the resource, False otherwise.
