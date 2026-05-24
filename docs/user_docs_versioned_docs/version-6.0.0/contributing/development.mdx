@@ -112,12 +112,12 @@ In that case, the easy solution is to nuke the postgres db and start fresh. Note
 state of the database will be gone after doing this, so be cautious.
 
 ```bash
-# first stop docker-compose if it's running
-docker-compose down
+# first stop docker compose if it's running
+docker compose down
 # delete the volume containing the database
 docker volume rm superset_db_home
-# restart docker-compose, which will init a fresh database and load examples
-docker-compose up
+# restart docker compose, which will init a fresh database and load examples
+docker compose up
 ```
 
 ## GitHub Codespaces (Cloud Development)
@@ -324,7 +324,7 @@ functioning across environments.
 Make sure your machine meets the [OS dependencies](https://superset.apache.org/docs/installation/pypi#os-dependencies) before following these steps.
 You also need to install MySQL.
 
-Ensure that you are using Python version 3.9, 3.10 or 3.11, then proceed with:
+Ensure that you are using Python version 3.10, 3.11 or 3.12, then proceed with:
 
 ```bash
 # Create a virtual environment and activate it (recommended)
