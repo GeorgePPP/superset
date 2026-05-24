@@ -15,6 +15,7 @@
 # specific language governing permissions and limitations
 # under the License.
 # pylint: disable=too-many-lines
+# mypy: disallow_untyped_decorators=True
 import logging
 from datetime import datetime
 from io import BytesIO
@@ -111,7 +112,7 @@ class ChartRestApi(BaseSupersetModelRestApi):
     resource_name = "chart"
     allow_browser_login = True
 
-    @before_request(only=["thumbnail", "screenshot", "cache_screenshot"])
+    @before_request(only=["thumbnail", "screenshot", "cache_screenshot"])  # type: ignore[misc]
     def ensure_thumbnails_enabled(self) -> Optional[Response]:
         if not is_feature_enabled("THUMBNAILS"):
             return self.response_404()
@@ -265,11 +266,11 @@ class ChartRestApi(BaseSupersetModelRestApi):
 
     allowed_rel_fields = {"owners", "created_by", "changed_by"}
 
-    @expose("/<id_or_uuid>", methods=["GET"])
-    @protect()
-    @safe
+    @expose("/<id_or_uuid>", methods=["GET"])  # type: ignore[misc]
+    @protect()  # type: ignore[misc]
+    @safe  # type: ignore[misc]
     @statsd_metrics
-    @event_logger.log_this_with_context(
+    @event_logger.log_this_with_context(  # type: ignore[misc]
         action=lambda self, *args, **kwargs: f"{self.__class__.__name__}.get",
         log_to_statsd=False,
     )
@@ -312,11 +313,11 @@ class ChartRestApi(BaseSupersetModelRestApi):
         except ChartNotFoundError:
             return self.response_404()
 
-    @expose("/", methods=("POST",))
-    @protect()
-    @safe
+    @expose("/", methods=("POST",))  # type: ignore[misc]
+    @protect()  # type: ignore[misc]
+    @safe  # type: ignore[misc]
     @statsd_metrics
-    @event_logger.log_this_with_context(
+    @event_logger.log_this_with_context(  # type: ignore[misc]
         action=lambda self, *args, **kwargs: f"{self.__class__.__name__}.post",
         log_to_statsd=False,
     )
@@ -377,11 +378,11 @@ class ChartRestApi(BaseSupersetModelRestApi):
             )
             return self.response_422(message=str(ex))
 
-    @expose("/<pk>", methods=("PUT",))
-    @protect()
-    @safe
+    @expose("/<pk>", methods=("PUT",))  # type: ignore[misc]
+    @protect()  # type: ignore[misc]
+    @safe  # type: ignore[misc]
     @statsd_metrics
-    @event_logger.log_this_with_context(
+    @event_logger.log_this_with_context(  # type: ignore[misc]
         action=lambda self, *args, **kwargs: f"{self.__class__.__name__}.put",
         log_to_statsd=False,
     )
@@ -455,11 +456,11 @@ class ChartRestApi(BaseSupersetModelRestApi):
 
         return response
 
-    @expose("/<pk>", methods=("DELETE",))
-    @protect()
-    @safe
+    @expose("/<pk>", methods=("DELETE",))  # type: ignore[misc]
+    @protect()  # type: ignore[misc]
+    @safe  # type: ignore[misc]
     @statsd_metrics
-    @event_logger.log_this_with_context(
+    @event_logger.log_this_with_context(  # type: ignore[misc]
         action=lambda self, *args, **kwargs: f"{self.__class__.__name__}.delete",
         log_to_statsd=False,
     )
@@ -510,12 +511,12 @@ class ChartRestApi(BaseSupersetModelRestApi):
             )
             return self.response_422(message=str(ex))
 
-    @expose("/", methods=("DELETE",))
-    @protect()
-    @safe
+    @expose("/", methods=("DELETE",))  # type: ignore[misc]
+    @protect()  # type: ignore[misc]
+    @safe  # type: ignore[misc]
     @statsd_metrics
-    @parse_rison(get_delete_ids_schema)
-    @event_logger.log_this_with_context(
+    @parse_rison(get_delete_ids_schema)  # type: ignore[misc]
+    @event_logger.log_this_with_context(  # type: ignore[misc]
         action=lambda self, *args, **kwargs: f"{self.__class__.__name__}.bulk_delete",
         log_to_statsd=False,
     )
@@ -568,12 +569,12 @@ class ChartRestApi(BaseSupersetModelRestApi):
         except ChartDeleteFailedError as ex:
             return self.response_422(message=str(ex))
 
-    @expose("/<pk>/cache_screenshot/", methods=("GET",))
-    @protect()
-    @parse_rison(screenshot_query_schema)
-    @safe
+    @expose("/<pk>/cache_screenshot/", methods=("GET",))  # type: ignore[misc]
+    @protect()  # type: ignore[misc]
+    @parse_rison(screenshot_query_schema)  # type: ignore[misc]
+    @safe  # type: ignore[misc]
     @statsd_metrics
-    @event_logger.log_this_with_context(
+    @event_logger.log_this_with_context(  # type: ignore[misc]
         action=lambda self, *args, **kwargs: (
             f"{self.__class__.__name__}.cache_screenshot"
         ),
@@ -665,11 +666,11 @@ class ChartRestApi(BaseSupersetModelRestApi):
             return build_response(202)
         return build_response(200)
 
-    @expose("/<pk>/screenshot/<digest>/", methods=("GET",))
-    @protect()
-    @safe
+    @expose("/<pk>/screenshot/<digest>/", methods=("GET",))  # type: ignore[misc]
+    @protect()  # type: ignore[misc]
+    @safe  # type: ignore[misc]
     @statsd_metrics
-    @event_logger.log_this_with_context(
+    @event_logger.log_this_with_context(  # type: ignore[misc]
         action=lambda self, *args, **kwargs: f"{self.__class__.__name__}.screenshot",
         log_to_statsd=False,
     )
@@ -726,12 +727,12 @@ class ChartRestApi(BaseSupersetModelRestApi):
                 )
         return self.response_404()
 
-    @expose("/<pk>/thumbnail/<digest>/", methods=("GET",))
-    @protect()
-    @parse_rison(thumbnail_query_schema)
-    @safe
+    @expose("/<pk>/thumbnail/<digest>/", methods=("GET",))  # type: ignore[misc]
+    @protect()  # type: ignore[misc]
+    @parse_rison(thumbnail_query_schema)  # type: ignore[misc]
+    @safe  # type: ignore[misc]
     @statsd_metrics
-    @event_logger.log_this_with_context(
+    @event_logger.log_this_with_context(  # type: ignore[misc]
         action=lambda self, *args, **kwargs: f"{self.__class__.__name__}.thumbnail",
         log_to_statsd=False,
     )
@@ -820,12 +821,12 @@ class ChartRestApi(BaseSupersetModelRestApi):
             direct_passthrough=True,
         )
 
-    @expose("/export/", methods=("GET",))
-    @protect()
-    @safe
+    @expose("/export/", methods=("GET",))  # type: ignore[misc]
+    @protect()  # type: ignore[misc]
+    @safe  # type: ignore[misc]
     @statsd_metrics
-    @parse_rison(get_export_ids_schema)
-    @event_logger.log_this_with_context(
+    @parse_rison(get_export_ids_schema)  # type: ignore[misc]
+    @event_logger.log_this_with_context(  # type: ignore[misc]
         action=lambda self, *args, **kwargs: f"{self.__class__.__name__}.export",
         log_to_statsd=False,
     )
@@ -883,12 +884,12 @@ class ChartRestApi(BaseSupersetModelRestApi):
             response.set_cookie(token, "done", max_age=600)
         return response
 
-    @expose("/favorite_status/", methods=("GET",))
-    @protect()
-    @safe
-    @parse_rison(get_fav_star_ids_schema)
+    @expose("/favorite_status/", methods=("GET",))  # type: ignore[misc]
+    @protect()  # type: ignore[misc]
+    @safe  # type: ignore[misc]
+    @parse_rison(get_fav_star_ids_schema)  # type: ignore[misc]
     @statsd_metrics
-    @event_logger.log_this_with_context(
+    @event_logger.log_this_with_context(  # type: ignore[misc]
         action=lambda self, *args, **kwargs: (
             f"{self.__class__.__name__}.favorite_status"
         ),
@@ -933,11 +934,11 @@ class ChartRestApi(BaseSupersetModelRestApi):
         ]
         return self.response(200, result=res)
 
-    @expose("/<pk>/favorites/", methods=("POST",))
-    @protect()
-    @safe
+    @expose("/<pk>/favorites/", methods=("POST",))  # type: ignore[misc]
+    @protect()  # type: ignore[misc]
+    @safe  # type: ignore[misc]
     @statsd_metrics
-    @event_logger.log_this_with_context(
+    @event_logger.log_this_with_context(  # type: ignore[misc]
         action=lambda self, *args, **kwargs: f"{self.__class__.__name__}.add_favorite",
         log_to_statsd=False,
     )
@@ -977,11 +978,11 @@ class ChartRestApi(BaseSupersetModelRestApi):
 
         return self.response(200, result="OK")
 
-    @expose("/<pk>/favorites/", methods=("DELETE",))
-    @protect()
-    @safe
+    @expose("/<pk>/favorites/", methods=("DELETE",))  # type: ignore[misc]
+    @protect()  # type: ignore[misc]
+    @safe  # type: ignore[misc]
     @statsd_metrics
-    @event_logger.log_this_with_context(
+    @event_logger.log_this_with_context(  # type: ignore[misc]
         action=lambda self, *args, **kwargs: (
             f"{self.__class__.__name__}.remove_favorite"
         ),
@@ -1023,11 +1024,11 @@ class ChartRestApi(BaseSupersetModelRestApi):
 
         return self.response(200, result="OK")
 
-    @expose("/warm_up_cache", methods=("PUT",))
-    @protect()
-    @safe
+    @expose("/warm_up_cache", methods=("PUT",))  # type: ignore[misc]
+    @protect()  # type: ignore[misc]
+    @safe  # type: ignore[misc]
     @statsd_metrics
-    @event_logger.log_this_with_context(
+    @event_logger.log_this_with_context(  # type: ignore[misc]
         action=lambda self, *args, **kwargs: f"{self.__class__.__name__}.warm_up_cache",
         log_to_statsd=False,
     )
@@ -1078,10 +1079,10 @@ class ChartRestApi(BaseSupersetModelRestApi):
         except CommandException as ex:
             return self.response(ex.status, message=ex.message)
 
-    @expose("/import/", methods=("POST",))
-    @protect()
+    @expose("/import/", methods=("POST",))  # type: ignore[misc]
+    @protect()  # type: ignore[misc]
     @statsd_metrics
-    @event_logger.log_this_with_context(
+    @event_logger.log_this_with_context(  # type: ignore[misc]
         action=lambda self, *args, **kwargs: f"{self.__class__.__name__}.import_",
         log_to_statsd=False,
     )
